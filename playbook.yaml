@@ -1,0 +1,18 @@
+# updated nginx html file
+- name: install nginx on all servers
+  hosts: webservers
+  become: yes
+  tasks:
+      - name: install nginx
+        command: yum install nginx -y
+
+      - name: start nginx
+        service:
+            name: nginx
+            state: started
+            enabled: yes 
+
+      - name: copy index.html to /usr/share/nginx/html
+        copy:
+            src: index.html
+            dest: /usr/share/nginx/html
